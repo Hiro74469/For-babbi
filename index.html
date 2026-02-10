@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Babbi 💖</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 5s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            max-width: 90%;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2rem; margin-bottom: 20px; }
+
+        .btn-group { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: bold;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #no {
+            background: #ffffff;
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+        }
+
+        .success-msg { color: #ff4d6d; font-size: 2.5rem; animation: pop 0.5s ease-out; }
+        
+        @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <h1>Will you be my Valentine, babbi? 💘</h1>
+        <div class="btn-group">
+            <button id="yes">YES! 😍</button>
+            <button id="no">No? 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        // Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        let s = 1;
+        let c = 0;
+        const t = ["Are you sure?", "Babbi please? 🥺", "I'll be so sad... 💔", "E YES NALANG GYUD NA BABBI 🥺", "I LOVE YOU! JUST SAY YES!"];
+        
+        const noBtn = document.getElementById('no');
+        const yesBtn = document.getElementById('yes');
+        const card = document.getElementById('main-card');
+
+        noBtn.onclick = () => {
+            s += 0.5;
+            yesBtn.style.transform = `scale(${s})`;
+            noBtn.innerText = t[c] || "PLEASEEE 😭";
+            c++;
+        };
+
+        yesBtn.onclick = () => {
+            card.innerHTML = '<h1 class="success-msg">YAY! I love you so much babbi! 💕✨</h1><p style="font-size: 40px">🌹👩‍❤️‍👨🎁</p>';
+            confettiEffect();
+        };
+    </script>
+</body>
+</html>
